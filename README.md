@@ -4,11 +4,11 @@ Crea una chiavetta di installazione Windows per computer UEFI x64 o ARM64. Scegl
 
 ## Build automatica per macOS
 
-[![WinUSB macOS](https://github.com/salvodesi/WinUSB/actions/workflows/macos.yml/badge.svg)](https://github.com/salvodesi/WinUSB/actions/workflows/macos.yml)
+Scarica **WinUSB-macOS-universal.zip** e il relativo file **.sha256** dall’[ultima release](https://github.com/salvodesi/WinUSB/releases/latest). Nella cartella di download puoi controllare l’archivio con `shasum -a 256 -c WinUSB-macOS-universal.zip.sha256`. Estrai lo ZIP per ottenere WinUSB.app.
 
-Apri [GitHub Actions](https://github.com/salvodesi/WinUSB/actions/workflows/macos.yml), scegli una build riuscita e scarica **WinUSB-macOS-universal** nella sezione Artifacts. Estrai il pacchetto scaricato. Nella cartella risultante puoi controllare l’archivio con `shasum -a 256 -c WinUSB-macOS-universal.zip.sha256`. Apri poi lo ZIP interno per ottenere WinUSB.app.
+[GitHub Actions](https://github.com/salvodesi/WinUSB/actions/workflows/macos.yml) si avvia alla pubblicazione di ogni nuovo tag. Per una nuova versione aggiorna `CFBundleShortVersionString` in `Info.plist`, incrementa `CFBundleVersion` e pubblica il commit. Crea un tag che corrisponda alla versione, con prefisso `v` facoltativo. Per esempio, per la versione 1.3.2 usa `git tag -a v1.3.2 -m "WinUSB 1.3.2"` e `git push origin v1.3.2`.
 
-La pipeline parte sui push e sulle pull request verso `main`, sui tag `v*` e con **Run workflow**. Compila in modalità release, verifica entrambe le architetture, incorpora Qt, applica una firma ad hoc ed esegue i test prima e dopo l’archiviazione. Non accede alle unità USB. Per riprodurla su un Mac con Qt universale usa `QT_BIN="$HOME/Qt/6.8.3/macos/bin" ./scripts/build-macos.sh`. I file vengono generati in `dist/`.
+Il workflow verifica la corrispondenza tra tag e versione, compila in modalità release, verifica entrambe le architetture, incorpora Qt, applica una firma ad hoc ed esegue i test prima e dopo l’archiviazione. Se i test passano, crea la release GitHub con lo ZIP e il checksum. Non accede alle unità USB. Per riprodurla su un Mac con Qt universale usa `QT_BIN="$HOME/Qt/6.8.3/macos/bin" ./scripts/build-macos.sh`. I file vengono generati in `dist/`.
 
 ## Uso
 
